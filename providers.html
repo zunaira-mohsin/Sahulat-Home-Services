@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Browse and compare trusted FixerHub home-service providers.">
+    <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
+    <script src="app.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>Find a Provider — FixerHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="reference-providers">
+    <header class="site-header">
+        <nav class="navbar page-shell" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="providers.html">Services</a></li>
+                <li><a href="profile.html">Provider profile</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="my-bookings.html">My bookings</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                </button>
+                <a class="booking-btn desktop-booking" href="booking.html">Book a service <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="mobile-menu">
+                <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+                <div class="mobile-menu-panel">
+                    <a href="index.html">Home</a><a href="providers.html">Services</a>
+                    <a href="profile.html">Provider profile</a><a href="booking.html">Booking</a>
+                    <a href="my-bookings.html">My bookings</a>
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                        <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="providers-page">
+        <div class="page-shell">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>All services</span></nav>
+            <div class="providers-intro">
+                <div><span class="reference-kicker">LOCAL HELP, ALL IN ONE PLACE</span><h1>Find the right pro for your home.</h1><p>Browse trusted providers, compare services, and choose the right fit.</p></div>
+                <a class="provider-book-link" href="booking.html">Need help booking? <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="provider-demo-note">Provider listings are sample content. You can replace the records in <code>providers.json</code> with your real provider data.</p>
+            <nav class="provider-category-links" aria-label="Service categories">
+                <a href="providers.html?category=home-services">Home Services</a>
+                <a href="providers.html?category=health">Health</a>
+                <a href="providers.html?category=bills-topups">Bills &amp; Top-ups</a>
+                <a href="providers.html?category=education">Education</a>
+            </nav>
+            <section class="provider-results" aria-labelledby="results-heading">
+                <div class="provider-toolbar">
+                    <label class="provider-search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+                        <span class="sr-only">Search providers</span>
+                        <input type="search" id="provider-search" placeholder="Search providers or services">
+                    </label>
+                    <label class="sort-control"><span>Category</span>
+                        <select id="provider-category" aria-label="Filter by category">
+                            <option value="all">All categories</option>
+                            <option value="home-services">Home Services</option>
+                            <option value="health">Health</option>
+                            <option value="bills-topups">Bills &amp; Top-ups</option>
+                            <option value="education">Education</option>
+                        </select>
+                    </label>
+                    <label class="sort-control"><span>Area</span><select id="provider-area" aria-label="Filter by area"><option value="all">All areas</option></select></label>
+                    <label class="sort-control"><span>Sort by</span>
+                        <select id="provider-sort" aria-label="Sort providers">
+                            <option value="rating">Highest rated</option>
+                            <option value="experience">Most experienced</option>
+                            <option value="price-low">Price: low to high</option>
+                        </select>
+                    </label>
+                    <button class="clear-provider-filters" id="clear-provider-filters" type="button">Clear filters</button>
+                </div>
+                <div class="active-filter-row">
+                    <span class="active-filters-label">Showing:</span>
+                    <span id="active-filter-label">All providers</span>
+                    <span class="provider-count" id="provider-count" aria-live="polite">Loading…</span>
+                </div>
+                <h2 class="results-heading" id="results-heading">Reliable providers near you</h2>
+                <p class="provider-state" id="providers-loading" role="status">Loading providers…</p>
+                <p class="provider-state provider-data-error" id="providers-error" role="alert" hidden></p>
+                <div class="provider-grid" id="provider-grid" aria-live="polite"></div>
+                <p class="no-providers" id="no-providers" hidden>No providers match these filters. Try another category or area.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main page-shell">
+            <div class="footer-brand"><a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a><p>A little help for a happier home.<br>Here when you need us.</p></div>
+            <div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="providers.html">Services</a><a href="profile.html">Provider profile</a></div>
+            <div class="footer-column"><h3>Need a hand?</h3><a href="booking.html">Booking</a><a href="my-bookings.html">My bookings</a></div>
+            <div class="footer-signoff"><span class="footer-heart" aria-hidden="true">♥</span><p>Made for the place<br>you call home.</p></div>
+        </div>
+        <div class="footer-bottom page-shell"><span>© 2026 FixerHub. Made with care.</span></div>
+    </footer>
+    <script>
+        const providerGrid = document.querySelector('#provider-grid');
+        const providerLoading = document.querySelector('#providers-loading');
+        const providerError = document.querySelector('#providers-error');
+        const providerCount = document.querySelector('#provider-count');
+        const emptyProviders = document.querySelector('#no-providers');
+        const activeFilterLabel = document.querySelector('#active-filter-label');
+        const searchInput = document.querySelector('#provider-search');
+        const categoryFilter = document.querySelector('#provider-category');
+        const areaFilter = document.querySelector('#provider-area');
+        const sortFilter = document.querySelector('#provider-sort');
+        const categoryLabels = {
+            'home-services': 'Home Services',
+            health: 'Health',
+            'bills-topups': 'Bills & Top-ups',
+            education: 'Education'
+        };
+        let providers = [];
+
+        function createProviderCard(provider) {
+            const card = document.createElement('article');
+            card.className = 'provider-card';
+            const profileUrl = `profile.html?id=${encodeURIComponent(provider.id)}`;
+
+            const imageLink = document.createElement('a');
+            imageLink.className = 'provider-image';
+            imageLink.href = profileUrl;
+            const image = document.createElement('img');
+            image.src = provider.image;
+            image.alt = `${provider.service} by ${provider.name}`;
+            image.loading = 'lazy';
+            imageLink.append(image);
+            if (provider.verified) {
+                const badge = document.createElement('span');
+                badge.textContent = 'Verified';
+                imageLink.append(badge);
+            }
+
+            const body = document.createElement('div');
+            body.className = 'provider-card-body';
+            const category = document.createElement('span');
+            category.className = 'provider-category';
+            category.textContent = provider.categoryLabel;
+            const title = document.createElement('h3');
+            title.textContent = provider.name;
+            const service = document.createElement('p');
+            service.className = 'provider-service';
+            service.textContent = provider.service;
+            const rating = document.createElement('div');
+            rating.className = 'provider-rating';
+            rating.innerHTML = '<span aria-hidden="true">★</span>';
+            rating.append(` ${provider.rating.toFixed(1)} `);
+            const reviews = document.createElement('small');
+            reviews.textContent = `(${provider.reviewCount} reviews)`;
+            rating.append(reviews);
+
+            const bottom = document.createElement('div');
+            bottom.className = 'provider-card-bottom';
+            const price = document.createElement('strong');
+            price.textContent = `${Sahulat.formatPKR(provider.priceMinPKR)} – ${Sahulat.formatPKR(provider.priceMaxPKR)}`;
+            const profileLink = document.createElement('a');
+            profileLink.href = profileUrl;
+            profileLink.textContent = 'View profile';
+            bottom.append(price, profileLink);
+
+            const areas = document.createElement('p');
+            areas.className = 'provider-location';
+            areas.textContent = provider.areas.join(' · ');
+            body.append(category, title, service, rating, bottom, areas);
+            card.append(imageLink, body);
+            return card;
+        }
+
+        function populateAreas() {
+            const selectedArea = areaFilter.value;
+            const areas = [...new Set(providers.flatMap((provider) => provider.areas))]
+                .sort((first, second) => first.localeCompare(second));
+            areaFilter.replaceChildren(new Option('All areas', 'all'));
+            for (const area of areas) areaFilter.add(new Option(area, area));
+            areaFilter.value = areas.includes(selectedArea) ? selectedArea : 'all';
+        }
+
+        function renderProviders() {
+            const query = searchInput.value.trim().toLowerCase();
+            const category = categoryFilter.value;
+            const area = areaFilter.value;
+            const matched = providers.filter((provider) => {
+                const matchesCategory = category === 'all' || provider.category === category;
+                const matchesArea = area === 'all' || provider.areas.includes(area);
+                const searchText = `${provider.name} ${provider.service} ${provider.categoryLabel} ${provider.areas.join(' ')}`.toLowerCase();
+                return matchesCategory && matchesArea && (!query || searchText.includes(query));
+            });
+            matched.sort((first, second) => {
+                if (sortFilter.value === 'experience') return second.experienceYears - first.experienceYears;
+                if (sortFilter.value === 'price-low') return first.priceMinPKR - second.priceMinPKR;
+                return second.rating - first.rating;
+            });
+            providerGrid.replaceChildren(...matched.map(createProviderCard));
+            providerCount.textContent = `${matched.length} ${matched.length === 1 ? 'provider' : 'providers'}`;
+            emptyProviders.hidden = matched.length !== 0;
+            const labels = [
+                category === 'all' ? '' : categoryLabels[category],
+                area === 'all' ? '' : area,
+                query ? `Search: ${searchInput.value.trim()}` : ''
+            ].filter(Boolean);
+            activeFilterLabel.textContent = labels.length ? labels.join(' · ') : 'All providers';
+        }
+
+        for (const control of [searchInput, categoryFilter, areaFilter, sortFilter]) {
+            control.addEventListener(control === searchInput ? 'input' : 'change', renderProviders);
+        }
+        document.querySelector('#clear-provider-filters').addEventListener('click', () => {
+            searchInput.value = '';
+            categoryFilter.value = 'all';
+            areaFilter.value = 'all';
+            sortFilter.value = 'rating';
+            renderProviders();
+        });
+
+        const requestedCategory = new URLSearchParams(window.location.search).get('category');
+        if (categoryLabels[requestedCategory]) categoryFilter.value = requestedCategory;
+        Sahulat.loadProviders()
+            .then((loadedProviders) => {
+                providers = loadedProviders;
+                populateAreas();
+                providerLoading.hidden = true;
+                renderProviders();
+            })
+            .catch((error) => {
+                providerLoading.hidden = true;
+                providerError.hidden = false;
+                providerError.textContent = `${error.message} Open this site through a local web server (such as VS Code Live Server) to load provider data.`;
+                providerCount.textContent = '0 providers';
+            });
+    </script>
+</body>
+</html>

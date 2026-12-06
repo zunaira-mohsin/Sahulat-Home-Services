@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Review and manage your FixerHub service bookings.">
+    <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
+    <script src="app.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>My Bookings — FixerHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="reference-bookings">
+    <header class="site-header">
+        <nav class="navbar page-shell" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li><li><a href="providers.html">Services</a></li>
+                <li><a href="profile.html">Provider profile</a></li><li><a href="booking.html">Booking</a></li>
+                <li><a class="active" href="my-bookings.html">My bookings</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                </button>
+                <a class="booking-btn desktop-booking" href="booking.html">Book a service <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="mobile-menu">
+                <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+                <div class="mobile-menu-panel">
+                    <a href="index.html">Home</a><a href="providers.html">Services</a>
+                    <a href="profile.html">Provider profile</a><a href="booking.html">Booking</a>
+                    <a href="my-bookings.html">My bookings</a>
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                        <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="my-bookings-page">
+        <div class="page-shell">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>My bookings</span></nav>
+            <div class="my-bookings-heading"><div><span class="reference-kicker">YOUR FIXERHUB ACTIVITY</span><h1>My bookings</h1><p>Keep track of the home services you’ve requested.</p></div><a class="booking-btn" href="providers.html">Find a provider <span aria-hidden="true">→</span></a></div>
+            <div class="booking-tabs" role="tablist" aria-label="Filter bookings by status">
+                <button class="booking-tab active" type="button" role="tab" aria-selected="true" data-booking-filter="all">All</button>
+                <button class="booking-tab" type="button" role="tab" aria-selected="false" data-booking-filter="Pending">Pending</button>
+                <button class="booking-tab" type="button" role="tab" aria-selected="false" data-booking-filter="Confirmed">Confirmed</button>
+                <button class="booking-tab" type="button" role="tab" aria-selected="false" data-booking-filter="Completed">Completed</button>
+                <button class="booking-tab" type="button" role="tab" aria-selected="false" data-booking-filter="Cancelled">Cancelled</button>
+            </div>
+            <p class="booking-storage-error" id="bookings-error" role="alert" hidden></p>
+            <div class="my-booking-list" id="booking-list" aria-live="polite"></div>
+            <section class="booking-empty-state" id="booking-empty-state" aria-labelledby="empty-bookings-title" hidden>
+                <div class="empty-booking-art" aria-hidden="true">
+                    <span class="empty-art-sun"></span><span class="empty-art-house"><i></i><b></b></span>
+                    <span class="empty-art-check">✓</span>
+                </div>
+                <span class="reference-kicker">A FRESH START</span>
+                <h2 id="empty-bookings-title">No bookings just yet</h2>
+                <p id="empty-bookings-copy">When you request a service, your booking details will show up here.</p>
+                <div class="empty-booking-actions"><a class="appointment-submit" href="providers.html">Browse providers <span aria-hidden="true">→</span></a><a class="empty-secondary-link" href="booking.html">Request a service</a></div>
+            </section>
+
+            <p class="booking-demo-note"><span aria-hidden="true">ⓘ</span> Bookings are stored only in this browser. They are not synced to an account or server.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main page-shell">
+            <div class="footer-brand"><a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a><p>A little help for a happier home.<br>Here when you need us.</p></div>
+            <div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="providers.html">Services</a><a href="profile.html">Provider profile</a></div>
+            <div class="footer-column"><h3>Need a hand?</h3><a href="booking.html">Booking</a><a href="my-bookings.html">My bookings</a></div>
+            <div class="footer-signoff"><span class="footer-heart" aria-hidden="true">♥</span><p>Made for the place<br>you call home.</p></div>
+        </div>
+        <div class="footer-bottom page-shell"><span>© 2026 FixerHub. Made with care.</span></div>
+    </footer>
+    <script>
+        const bookingList = document.querySelector('#booking-list');
+        const emptyState = document.querySelector('#booking-empty-state');
+        const storageError = document.querySelector('#bookings-error');
+        const emptyTitle = document.querySelector('#empty-bookings-title');
+        const emptyCopy = document.querySelector('#empty-bookings-copy');
+        const statusFilters = [...document.querySelectorAll('[data-booking-filter]')];
+        let currentFilter = 'all';
+        let bookings = [];
+
+        function createBookingCard(booking) {
+            const card = document.createElement('article');
+            card.className = 'my-booking-card';
+            const heading = document.createElement('div');
+            heading.className = 'my-booking-card-heading';
+            const service = document.createElement('div');
+            const title = document.createElement('h2');
+            title.textContent = booking.service;
+            const reference = document.createElement('p');
+            reference.textContent = `Booking ${booking.id}`;
+            service.append(title, reference);
+            const status = document.createElement('span');
+            status.className = `booking-status-chip status-${booking.status.toLowerCase()}`;
+            status.textContent = booking.status;
+            heading.append(service, status);
+
+            const details = document.createElement('dl');
+            details.className = 'my-booking-details';
+            const values = [
+                ['Category', booking.categoryLabel],
+                ['Provider', booking.providerName || 'Any available provider'],
+                ['Area', booking.area],
+                ['Date', new Date(`${booking.date}T00:00:00`).toLocaleDateString()],
+                ['Time slot', booking.timeSlot],
+                ['Booked by', booking.name],
+                ['Phone', booking.phone]
+            ];
+            for (const [label, value] of values) {
+                const item = document.createElement('div');
+                const term = document.createElement('dt');
+                term.textContent = label;
+                const description = document.createElement('dd');
+                description.textContent = value;
+                item.append(term, description);
+                details.append(item);
+            }
+
+            const notes = document.createElement('p');
+            notes.className = 'my-booking-notes';
+            notes.textContent = booking.notes ? `Notes: ${booking.notes}` : 'No additional notes.';
+            card.append(heading, details, notes);
+            if (booking.status === 'Pending') {
+                const cancelButton = document.createElement('button');
+                cancelButton.className = 'cancel-booking-button';
+                cancelButton.type = 'button';
+                cancelButton.dataset.cancelBooking = booking.id;
+                cancelButton.textContent = 'Cancel request';
+                card.append(cancelButton);
+            }
+            return card;
+        }
+
+        function renderBookings() {
+            const visibleBookings = currentFilter === 'all'
+                ? bookings
+                : bookings.filter((booking) => booking.status === currentFilter);
+            bookingList.replaceChildren(...visibleBookings.map(createBookingCard));
+            emptyState.hidden = visibleBookings.length !== 0;
+            if (visibleBookings.length === 0) {
+                emptyTitle.textContent = currentFilter === 'all' ? 'No bookings just yet' : `No ${currentFilter.toLowerCase()} bookings`;
+                emptyCopy.textContent = currentFilter === 'all'
+                    ? 'When you request a service, your booking details will show up here.'
+                    : `There are no ${currentFilter.toLowerCase()} bookings saved in this browser.`;
+            }
+        }
+
+        function showStorageError(error) {
+            storageError.hidden = false;
+            storageError.textContent = `${error.message} Your stored requests have not been changed.`;
+            bookingList.replaceChildren();
+            emptyState.hidden = true;
+        }
+
+        statusFilters.forEach((button) => {
+            button.addEventListener('click', () => {
+                currentFilter = button.dataset.bookingFilter;
+                statusFilters.forEach((item) => {
+                    item.classList.toggle('active', item === button);
+                    item.setAttribute('aria-selected', String(item === button));
+                });
+                renderBookings();
+            });
+        });
+
+        bookingList.addEventListener('click', (event) => {
+            if (!(event.target instanceof Element)) return;
+            const cancelButton = event.target.closest('[data-cancel-booking]');
+            if (!cancelButton) return;
+            try {
+                bookings = Sahulat.updateBookingStatus(cancelButton.dataset.cancelBooking, 'Cancelled');
+                renderBookings();
+            } catch (error) {
+                showStorageError(error);
+            }
+        });
+
+        try {
+            bookings = Sahulat.readBookings();
+            renderBookings();
+        } catch (error) {
+            showStorageError(error);
+        }
+    </script>
+</body>
+</html>

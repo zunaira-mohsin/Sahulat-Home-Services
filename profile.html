@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="View a FixerHub service provider profile and request an appointment.">
+    <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
+    <script src="app.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>Provider Profile — FixerHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="reference-profile">
+    <header class="site-header">
+        <nav class="navbar page-shell" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li><li><a href="providers.html">Services</a></li>
+                <li><a class="active" href="profile.html">Provider profile</a></li><li><a href="booking.html">Booking</a></li>
+                <li><a href="my-bookings.html">My bookings</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                </button>
+                <a class="booking-btn desktop-booking" href="booking.html">Book a service <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="mobile-menu">
+                <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+                <div class="mobile-menu-panel">
+                    <a href="index.html">Home</a><a href="providers.html">Services</a>
+                    <a href="profile.html">Provider profile</a><a href="booking.html">Booking</a>
+                    <a href="my-bookings.html">My bookings</a>
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                        <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="profile-page">
+        <div class="page-shell">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="providers.html">All services</a><span aria-hidden="true">›</span><span id="profile-breadcrumb">Provider profile</span></nav>
+
+            <p class="provider-state" id="profile-loading" role="status">Loading provider profile…</p>
+            <p class="provider-state provider-data-error" id="profile-load-error" role="alert" hidden></p>
+            <section class="profile-not-found" id="profile-not-found" hidden>
+                <h1>Provider not found</h1>
+                <p>We couldn’t find that provider. Browse the available services to choose another one.</p>
+                <a class="appointment-submit" href="providers.html">Browse providers <span aria-hidden="true">→</span></a>
+            </section>
+            <section class="profile-hero" id="profile-hero" hidden>
+                <div class="profile-cover"><img id="provider-image" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Home-service professional at work"><span class="profile-verified"><span aria-hidden="true">✓</span> Verified provider</span></div>
+                <div class="profile-summary">
+                    <div class="profile-summary-main"><span class="provider-category" id="provider-category"></span><h1 id="provider-name"></h1><p class="provider-service" id="provider-service"></p><p class="profile-location"><span aria-hidden="true">⌖</span> <span id="provider-location"></span></p><div class="profile-rating"><span>★</span> <strong id="provider-rating"></strong> <span id="provider-reviews"></span></div></div>
+                    <div class="profile-summary-action"><strong id="provider-price"></strong><a class="booking-btn" id="profile-book-link" href="booking.html">Book now <span aria-hidden="true">→</span></a></div>
+                </div>
+            </section>
+
+            <div class="profile-content-grid" id="profile-content" hidden>
+                <div class="profile-main-content">
+                    <section class="profile-info-card">
+                        <div class="profile-section-title"><div><span class="reference-kicker">GET TO KNOW YOUR PROVIDER</span><h2>About this service</h2></div><span class="provider-status" id="provider-status"><i></i><span id="provider-status-label"></span></span></div>
+                        <p id="provider-description"></p>
+                        <div class="profile-highlights"><div><span>✓</span><p><strong id="provider-experience"></strong><small>Experience</small></p></div><div><span>⌖</span><p><strong id="provider-area-count"></strong><small>Areas served</small></p></div><div><span>◷</span><p><strong id="provider-completed-jobs"></strong><small>Completed jobs</small></p></div></div>
+                    </section>
+
+                    <section class="profile-info-card offered-services">
+                        <div class="profile-section-title"><div><span class="reference-kicker">WHERE THEY WORK</span><h2>Areas served</h2></div></div>
+                        <div class="offered-service-list" id="provider-areas"></div>
+                    </section>
+                </div>
+
+                <aside class="profile-booking-aside">
+                    <span class="reference-kicker">READY WHEN YOU ARE</span>
+                    <h2>Book a visit</h2>
+                    <p>Choose a date and time, then share a few details about the service you need.</p>
+                    <div class="aside-price"><span>Price range (PKR)</span><strong id="aside-price"></strong></div>
+                    <a class="appointment-submit" id="profile-book-link-secondary" href="booking.html">Book now <span aria-hidden="true">→</span></a>
+                    <ul><li><span>✓</span> Clear service details</li><li><span>✓</span> No payment on this page</li><li><span>✓</span> Choose a convenient time</li></ul>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main page-shell">
+            <div class="footer-brand"><a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a><p>A little help for a happier home.<br>Here when you need us.</p></div>
+            <div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="providers.html">Services</a><a href="profile.html">Provider profile</a></div>
+            <div class="footer-column"><h3>Need a hand?</h3><a href="booking.html">Booking</a><a href="my-bookings.html">My bookings</a></div>
+            <div class="footer-signoff"><span class="footer-heart" aria-hidden="true">♥</span><p>Made for the place<br>you call home.</p></div>
+        </div>
+        <div class="footer-bottom page-shell"><span>© 2026 FixerHub. Made with care.</span></div>
+    </footer>
+    <script>
+        const profileLoading = document.querySelector('#profile-loading');
+        const profileError = document.querySelector('#profile-load-error');
+        const profileNotFound = document.querySelector('#profile-not-found');
+        const profileHero = document.querySelector('#profile-hero');
+        const profileContent = document.querySelector('#profile-content');
+        const providerId = new URLSearchParams(window.location.search).get('id') || 'home-complete-cleaning';
+
+        function showProfileError(error) {
+            profileLoading.hidden = true;
+            profileError.hidden = false;
+            profileError.textContent = `${error.message} Open this site through a local web server so providers.json can be loaded.`;
+        }
+
+        Sahulat.loadProviders()
+            .then((providers) => {
+                const provider = providers.find((item) => item.id === providerId);
+                profileLoading.hidden = true;
+                if (!provider) {
+                    profileNotFound.hidden = false;
+                    return;
+                }
+
+                document.querySelector('#profile-breadcrumb').textContent = provider.name;
+                document.querySelector('#provider-category').textContent = provider.categoryLabel;
+                document.querySelector('#provider-name').textContent = provider.name;
+                document.querySelector('#provider-service').textContent = provider.service;
+                document.querySelector('#provider-location').textContent = provider.areas.join(' · ');
+                document.querySelector('#provider-rating').textContent = provider.rating.toFixed(1);
+                document.querySelector('#provider-reviews').textContent = `(${provider.reviewCount} reviews)`;
+                document.querySelector('#provider-price').textContent = `${Sahulat.formatPKR(provider.priceMinPKR)} – ${Sahulat.formatPKR(provider.priceMaxPKR)}`;
+                document.querySelector('#aside-price').textContent = `${Sahulat.formatPKR(provider.priceMinPKR)} – ${Sahulat.formatPKR(provider.priceMaxPKR)}`;
+                document.querySelector('#provider-description').textContent = provider.description;
+                document.querySelector('#provider-image').src = provider.image;
+                document.querySelector('#provider-image').alt = `${provider.service} by ${provider.name}`;
+                document.querySelector('#provider-experience').textContent = `${provider.experienceYears} years`;
+                document.querySelector('#provider-area-count').textContent = `${provider.areas.length} ${provider.areas.length === 1 ? 'area' : 'areas'}`;
+                document.querySelector('#provider-completed-jobs').textContent = String(provider.completedJobs);
+                document.querySelector('#provider-status-label').textContent = provider.acceptingNew ? 'Accepting new customers' : 'Not accepting new customers';
+                document.querySelector('#provider-status').classList.toggle('unavailable', !provider.acceptingNew);
+                document.querySelector('.profile-verified').hidden = !provider.verified;
+                document.querySelector('#provider-areas').replaceChildren(...provider.areas.map((area) => {
+                    const item = document.createElement('span');
+                    item.textContent = area;
+                    return item;
+                }));
+
+                const bookingUrl = `booking.html?provider=${encodeURIComponent(provider.id)}`;
+                document.querySelector('#profile-book-link').href = bookingUrl;
+                document.querySelector('#profile-book-link-secondary').href = bookingUrl;
+                profileHero.hidden = false;
+                profileContent.hidden = false;
+                document.title = `${provider.name} — FixerHub`;
+            })
+            .catch(showProfileError);
+    </script>
+</body>
+</html>

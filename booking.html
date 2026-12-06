@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Request a home-service appointment with FixerHub.">
+    <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>Book a Service — FixerHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="reference-booking">
+    <header class="site-header">
+        <nav class="navbar page-shell" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li><li><a href="providers.html">Services</a></li>
+                <li><a href="profile.html">Provider profile</a></li><li><a class="active" href="booking.html">Booking</a></li>
+                <li><a href="my-bookings.html">My bookings</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                </button>
+                <a class="booking-btn desktop-booking" href="booking.html">Book a service <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="mobile-menu">
+                <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+                <div class="mobile-menu-panel">
+                    <a href="index.html">Home</a><a href="providers.html">Services</a>
+                    <a href="profile.html">Provider profile</a><a href="booking.html">Booking</a>
+                    <a href="my-bookings.html">My bookings</a>
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                        <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="booking-page">
+        <div class="page-shell">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="providers.html">Services</a><span aria-hidden="true">›</span><span>Book a service</span></nav>
+            <div class="booking-intro">
+                <span class="reference-kicker">A FEW DETAILS, THEN WE'RE ON OUR WAY</span>
+                <h1>Get your appointment</h1>
+                <p>Tell us what you need and when. A little home help is just around the corner.</p>
+            </div>
+
+            <div class="appointment-layout">
+                <div class="appointment-photo">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="FixerHub home service professionals preparing for a visit">
+                    <div class="appointment-photo-overlay">
+                        <span class="appointment-photo-mark" aria-hidden="true">✓</span>
+                        <div><strong>Good people. Better peace of mind.</strong><p>Trusted help for the place you call home.</p></div>
+                    </div>
+                    <div class="appointment-help"><span aria-hidden="true">✦</span> Friendly support, every step of the way</div>
+                </div>
+
+                <section class="appointment-card" aria-labelledby="appointment-form-title">
+                    <div class="appointment-card-heading"><span class="reference-kicker">LET'S GET YOU SORTED</span><h2 id="appointment-form-title">Fill in the form</h2><p>Share a few details so your request can be saved.</p></div>
+                    <div class="booking-provider-summary" id="booking-provider-summary" hidden><span>Selected provider</span><strong id="booking-provider-name"></strong><small id="booking-provider-service"></small></div>
+                    <p class="booking-data-error" id="booking-data-error" role="alert" hidden></p>
+                    <form id="appointment-form" class="appointment-form" novalidate>
+                        <input type="hidden" id="provider-id" name="providerId" value="">
+                        <div class="form-field"><label for="full-name">Full name <span>*</span></label><input id="full-name" name="name" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan" required minlength="2" maxlength="80"></div>
+                        <div class="form-field"><label for="phone">Phone number <span>*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 300 1234567" required pattern="[0-9 +]{7,20}" title="Enter a phone number using digits, spaces, and an optional plus sign."></div>
+                        <div class="form-row">
+                            <div class="form-field"><label for="category">Service category <span>*</span></label><select id="category" name="category" required><option value="">Choose a category</option><option value="home-services">Home Services</option><option value="health">Health</option><option value="bills-topups">Bills &amp; Top-ups</option><option value="education">Education</option></select></div>
+                            <div class="form-field"><label for="area">Area <span>*</span></label><select id="area" name="area" required><option value="">Choose your area</option></select></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field"><label for="date">Preferred date <span>*</span></label><input id="date" name="date" type="date" required></div>
+                            <div class="form-field"><label for="time-slot">Time slot <span>*</span></label><select id="time-slot" name="timeSlot" required><option value="">Choose a time</option><option>Morning · 8am–12pm</option><option>Afternoon · 12pm–4pm</option><option>Evening · 4pm–8pm</option></select></div>
+                        </div>
+                        <div class="form-field"><label for="notes">Notes <small>Optional</small></label><textarea id="notes" name="notes" rows="3" placeholder="Tell us what you need help with" maxlength="500"></textarea></div>
+                        <button class="appointment-submit" id="appointment-submit" type="submit" disabled>Save booking request <span aria-hidden="true">→</span></button>
+                        <p class="form-disclaimer">Your request is stored in this browser only. It is not sent to a service provider.</p>
+                        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main page-shell">
+            <div class="footer-brand"><a href="index.html" class="logo" aria-label="FixerHub home"><img class="brand-mark" src="brand-mark.svg" alt=""><span class="brand-word">Fixer<span>Hub</span></span></a><p>A little help for a happier home.<br>Here when you need us.</p></div>
+            <div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="providers.html">Services</a><a href="my-bookings.html">My bookings</a></div>
+            <div class="footer-column"><h3>Need a hand?</h3><a href="booking.html">Book a service</a><a href="providers.html">Find a provider</a></div>
+            <div class="footer-signoff"><span class="footer-heart" aria-hidden="true">♥</span><p>Made for the place<br>you call home.</p></div>
+        </div>
+        <div class="footer-bottom page-shell"><span>© 2026 FixerHub. Made with care.</span></div>
+    </footer>
+    <script>
+        const appointmentForm = document.querySelector('#appointment-form');
+        const formStatus = document.querySelector('#form-status');
+        const dataError = document.querySelector('#booking-data-error');
+        const submitButton = document.querySelector('#appointment-submit');
+        const categorySelect = document.querySelector('#category');
+        const areaSelect = document.querySelector('#area');
+        const phoneInput = document.querySelector('#phone');
+        const dateInput = document.querySelector('#date');
+        const providerIdInput = document.querySelector('#provider-id');
+        const bookingParams = new URLSearchParams(window.location.search);
+        const requestedProviderId = bookingParams.get('provider');
+        let selectedProvider = null;
+        let providers = [];
+        let submitAttempted = false;
+
+        dateInput.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+        function setFormStatus(message, kind, addBookingsLink) {
+            formStatus.hidden = false;
+            formStatus.className = `form-status is-${kind}`;
+            formStatus.textContent = message;
+            if (addBookingsLink) {
+                formStatus.append(' ');
+                const link = document.createElement('a');
+                link.href = 'my-bookings.html';
+                link.textContent = 'Open My Bookings';
+                formStatus.append(link);
+            }
+        }
+
+        function showBookingConfirmation(bookingId) {
+            const message = `Booking ${bookingId} was saved with Pending status in this browser.`;
+            setFormStatus(message, 'success', true);
+
+            if (!window.Swal || typeof window.Swal.fire !== 'function') {
+                console.error('SweetAlert2 could not be loaded. The booking was saved and the inline confirmation is shown.');
+                setFormStatus(`${message} Popup confirmation is unavailable.`, 'success', true);
+                return;
+            }
+
+            try {
+                window.Swal.fire({
+                    icon: 'success',
+                    title: 'Booking request saved!',
+                    text: `Your request ${bookingId} is now pending. You can view it in My Bookings.`,
+                    confirmButtonText: 'View My Bookings',
+                    confirmButtonColor: getComputedStyle(document.body).getPropertyValue('--page-blue').trim() || '#168de0',
+                    showCancelButton: true,
+                    cancelButtonText: 'Stay on this page'
+                }).then((result) => {
+                    if (result.isConfirmed) window.location.href = 'my-bookings.html';
+                }).catch((error) => {
+                    console.error('Could not show the booking confirmation dialog.', error);
+                    setFormStatus(`${message} Popup confirmation is unavailable.`, 'success', true);
+                });
+            } catch (error) {
+                console.error('Could not show the booking confirmation dialog.', error);
+                setFormStatus(`${message} Popup confirmation is unavailable.`, 'success', true);
+            }
+        }
+
+        function populateAreas() {
+            const previousArea = areaSelect.value;
+            const availableProviders = selectedProvider
+                ? [selectedProvider]
+                : providers.filter((provider) => !categorySelect.value || provider.category === categorySelect.value);
+            const areas = [...new Set(availableProviders.flatMap((provider) => provider.areas))]
+                .sort((first, second) => first.localeCompare(second));
+            areaSelect.replaceChildren(new Option('Choose your area', ''));
+            for (const area of areas) areaSelect.add(new Option(area, area));
+            areaSelect.value = areas.includes(previousArea) ? previousArea : '';
+        }
+
+        function updatePhoneValidity() {
+            const digitCount = phoneInput.value.replace(/\D/g, '').length;
+            phoneInput.setCustomValidity(
+                digitCount >= 7 && digitCount <= 15
+                    ? ''
+                    : 'Enter a phone number containing 7 to 15 digits.'
+            );
+        }
+
+        function updateFieldErrors() {
+            for (const field of appointmentForm.querySelectorAll('input, select, textarea')) {
+                const wrapper = field.closest('.form-field');
+                if (!wrapper) continue;
+                const invalid = !field.checkValidity();
+                wrapper.classList.toggle('field-invalid', submitAttempted && invalid);
+                field.setAttribute('aria-invalid', String(submitAttempted && invalid));
+            }
+        }
+
+        categorySelect.addEventListener('change', () => {
+            populateAreas();
+            if (submitAttempted) updateFieldErrors();
+        });
+        phoneInput.addEventListener('input', () => {
+            updatePhoneValidity();
+            if (submitAttempted) updateFieldErrors();
+        });
+        appointmentForm.addEventListener('input', () => {
+            if (submitAttempted) updateFieldErrors();
+        });
+        appointmentForm.addEventListener('change', updateFieldErrors);
+        appointmentForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            submitAttempted = true;
+            updatePhoneValidity();
+            updateFieldErrors();
+            if (!appointmentForm.checkValidity()) {
+                setFormStatus('Please correct the highlighted fields before saving your request.', 'error');
+                appointmentForm.reportValidity();
+                return;
+            }
+
+            const values = new FormData(appointmentForm);
+            const category = String(values.get('category'));
+            const bookingId = `SH-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+            const booking = {
+                id: bookingId,
+                name: String(values.get('name')).trim(),
+                phone: String(values.get('phone')).trim(),
+                area: String(values.get('area')),
+                date: String(values.get('date')),
+                timeSlot: String(values.get('timeSlot')),
+                notes: String(values.get('notes')).trim(),
+                category,
+                categoryLabel: Sahulat.categoryLabels[category],
+                providerId: selectedProvider ? selectedProvider.id : '',
+                providerName: selectedProvider ? selectedProvider.name : '',
+                service: selectedProvider ? selectedProvider.service : Sahulat.categoryLabels[category],
+                status: 'Pending',
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                Sahulat.saveBooking(booking);
+                showBookingConfirmation(bookingId);
+                appointmentForm.reset();
+                categorySelect.value = selectedProvider ? selectedProvider.category : '';
+                populateAreas();
+                if (selectedProvider) areaSelect.value = selectedProvider.areas[0];
+                submitAttempted = false;
+                updateFieldErrors();
+            } catch (error) {
+                setFormStatus(`${error.message} Your request was not saved.`, 'error');
+            }
+        });
+
+        Sahulat.loadProviders()
+            .then((loadedProviders) => {
+                providers = loadedProviders;
+                if (requestedProviderId) {
+                    selectedProvider = providers.find((provider) => provider.id === requestedProviderId);
+                    if (!selectedProvider) {
+                        throw new Error('The selected provider could not be found in providers.json.');
+                    }
+                    categorySelect.value = selectedProvider.category;
+                    categorySelect.disabled = true;
+                    const categoryValue = document.createElement('input');
+                    categoryValue.type = 'hidden';
+                    categoryValue.name = 'category';
+                    categoryValue.value = selectedProvider.category;
+                    appointmentForm.append(categoryValue);
+                    providerIdInput.value = selectedProvider.id;
+                    document.querySelector('#booking-provider-name').textContent = selectedProvider.name;
+                    document.querySelector('#booking-provider-service').textContent = selectedProvider.service;
+                    document.querySelector('#booking-provider-summary').hidden = false;
+                } else {
+                    const requestedCategory = bookingParams.get('category');
+                    if (Object.prototype.hasOwnProperty.call(Sahulat.categoryLabels, requestedCategory)) {
+                        categorySelect.value = requestedCategory;
+                    }
+                }
+                populateAreas();
+                if (selectedProvider) areaSelect.value = selectedProvider.areas[0];
+                submitButton.disabled = false;
+            })
+            .catch((error) => {
+                dataError.hidden = false;
+                dataError.textContent = `${error.message} Open this site through a local web server so providers.json can be loaded.`;
+                submitButton.disabled = true;
+            });
+    </script>
+</body>
+</html>
