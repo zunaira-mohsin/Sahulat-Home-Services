@@ -106,7 +106,7 @@ input {
 
 .nav-links a {
     color: #647082;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 500;
     transition: color .2s ease;
 }
@@ -2135,15 +2135,16 @@ html[data-theme="dark"] .theme-switch::after {
     flex-direction: column;
     align-items: flex-start;
     padding: 20px;
-    border: 1px solid var(--page-line);
+    border: 1px solid #dceefa;
     border-radius: 13px;
+    box-shadow: 0 8px 22px rgba(22, 141, 224, .13);
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
 .home-service-card:hover {
     transform: translateY(-3px);
     border-color: #acd8f5;
-    box-shadow: 0 10px 25px rgba(22, 69, 100, .07);
+    box-shadow: 0 14px 28px rgba(22, 141, 224, .22);
 }
 
 .home-service-icon {
@@ -4510,4 +4511,278 @@ html[data-theme="dark"] .swal2-popup {
 html[data-theme="dark"] .swal2-title,
 html[data-theme="dark"] .swal2-html-container {
     color: #edf4f7;
+}
+
+/* Responsive typography shared by every page. */
+body {
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.brand-word {
+    font-size: 22px;
+}
+
+.reference-primary,
+.reference-search-text,
+.reference-search-action,
+.appointment-submit,
+.provider-book-link,
+.reference-text-link,
+.footer-column a {
+    font-size: 14px;
+}
+
+.reference-kicker {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+}
+
+.reference-copy h1 {
+    font-size: clamp(44px, 5.5vw, 64px);
+    letter-spacing: -.045em;
+}
+
+.home-section-heading h2 {
+    font-size: clamp(30px, 3.2vw, 36px);
+}
+
+.home-how h2 {
+    font-size: clamp(34px, 3.8vw, 42px);
+}
+
+.home-how-steps h3,
+.home-service-card strong,
+.provider-card h3,
+.provider-service,
+.results-heading,
+.profile-section-title h2,
+.profile-booking-aside h2,
+.appointment-card-heading h2,
+.my-booking-card-heading h2,
+.booking-provider-summary strong {
+    font-size: 18px;
+}
+
+.reference-copy > p,
+.home-how-steps p,
+.home-service-card small,
+.providers-intro p,
+.my-bookings-heading p,
+.no-providers,
+.profile-not-found p,
+.booking-provider-summary small,
+.booking-data-error,
+.booking-storage-error,
+.profile-info-card > p,
+.profile-booking-aside > p,
+.booking-intro p,
+.appointment-card-heading p,
+.appointment-photo-overlay p,
+.booking-empty-state > p,
+.my-booking-notes {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.home-stats small,
+.gallery-clients strong,
+.gallery-clients small,
+.gallery-photo figcaption,
+.gallery-guarantee strong,
+.gallery-guarantee small,
+.provider-demo-note,
+.provider-category-links a,
+.active-filter-row,
+.provider-image > span,
+.provider-category,
+.provider-rating,
+.provider-rating small,
+.provider-card-bottom strong,
+.provider-card-bottom strong small,
+.provider-card-bottom a,
+.provider-location,
+.provider-state,
+.profile-verified,
+.booking-provider-summary > span,
+.profile-location,
+.profile-rating,
+.profile-summary-action .booking-btn,
+.provider-status,
+.profile-highlights strong,
+.profile-highlights small,
+.offered-service-list span,
+.profile-booking-aside li,
+.aside-price > span,
+.appointment-help,
+.form-disclaimer,
+.form-status,
+.booking-tab,
+.booking-tab span,
+.booking-status-chip,
+.my-booking-details dt,
+.my-booking-details dd,
+.cancel-booking-button,
+.empty-secondary-link,
+.booking-demo-note,
+.footer-brand p,
+.footer-signoff p,
+.footer-hours,
+.footer-bottom {
+    font-size: 13px;
+}
+
+.provider-search input,
+.clear-provider-filters,
+.sort-control,
+.sort-control select,
+.form-field label,
+.form-field label small,
+.form-field input,
+.form-field select,
+.form-field textarea,
+.my-bookings-heading .booking-btn,
+.empty-booking-actions .appointment-submit {
+    font-size: 14px;
+}
+
+.providers-intro h1,
+.my-bookings-heading h1 {
+    font-size: clamp(34px, 4vw, 44px);
+    letter-spacing: -.04em;
+}
+
+.profile-summary-main h1 {
+    font-size: clamp(30px, 3.5vw, 40px);
+}
+
+.profile-not-found h1 {
+    font-size: clamp(30px, 3.5vw, 38px);
+}
+
+.profile-main-content {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.appointment-photo-overlay strong {
+    font-size: 15px;
+}
+
+.profile-summary-action > strong,
+.aside-price strong {
+    font-size: 19px;
+}
+
+.booking-intro h1 {
+    font-size: clamp(34px, 4vw, 44px);
+    letter-spacing: -.04em;
+}
+
+.appointment-card-heading h2 {
+    font-size: 23px;
+}
+
+.booking-empty-state h2 {
+    font-size: 25px;
+}
+
+.my-booking-card-heading p {
+    font-size: 13px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    min-height: 44px;
+}
+
+.form-field textarea {
+    min-height: 88px;
+}
+
+.provider-card h3 {
+    white-space: normal;
+}
+
+@media (max-width: 700px) {
+    .reference-copy h1 {
+        font-size: clamp(36px, 10.5vw, 48px);
+        letter-spacing: -.045em;
+    }
+
+    .home-section-heading h2 {
+        font-size: 28px;
+    }
+
+    .home-how h2 {
+        font-size: 34px;
+    }
+
+    .profile-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-section-title {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 540px) {
+    .page-shell {
+        width: min(1120px, calc(100% - 36px));
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-tabs {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .providers-intro h1,
+    .my-bookings-heading h1,
+    .booking-intro h1 {
+        font-size: clamp(32px, 9vw, 40px);
+    }
+
+    .reference-copy > p,
+    .home-how-steps p,
+    .home-service-card small,
+    .providers-intro p,
+    .my-bookings-heading p,
+    .profile-info-card > p,
+    .profile-booking-aside > p,
+    .booking-intro p,
+    .appointment-card-heading p,
+    .booking-empty-state > p,
+    .my-booking-notes {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 430px) {
+    .gallery-clients,
+    .gallery-clients > div:last-child {
+        min-width: 0;
+    }
+
+    .client-faces {
+        display: none;
+    }
+
+    .gallery-clients strong {
+        font-size: 12px;
+    }
+
+    .gallery-clients small {
+        font-size: 11px;
+        line-height: 1.4;
+    }
 }
