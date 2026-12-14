@@ -142,6 +142,50 @@
     }
 
     function setupMobileMenu() {
+        document.querySelectorAll('.mobile-menu-panel').forEach((panel) => {
+            if (panel.querySelector('.mobile-drawer-brand')) return;
+
+            const brand = document.createElement('a');
+            brand.className = 'mobile-drawer-brand logo';
+            brand.href = '/';
+            brand.setAttribute('aria-label', 'FixerHub home');
+
+            const mark = document.createElement('img');
+            mark.className = 'brand-mark';
+            mark.src = '/brand-mark.svg';
+            mark.alt = '';
+
+            const word = document.createElement('span');
+            word.className = 'brand-word';
+            word.append('Fixer');
+            const hub = document.createElement('span');
+            hub.textContent = 'Hub';
+            word.append(hub);
+
+            brand.append(mark, word);
+            panel.prepend(brand);
+        });
+
+        document.querySelectorAll('.mobile-menu').forEach((menu) => {
+            const toggle = menu.querySelector('summary');
+            if (!toggle) return;
+
+            const updateToggleLabel = () => {
+                const isOpen = menu.open;
+                toggle.setAttribute('aria-expanded', String(isOpen));
+                toggle.setAttribute(
+                    'aria-label',
+                    isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                );
+            };
+
+            menu.addEventListener('toggle', updateToggleLabel);
+            menu.addEventListener('click', (event) => {
+                if (menu.open && event.target === menu) menu.open = false;
+            });
+            updateToggleLabel();
+        });
+
         document.querySelectorAll('.mobile-menu-panel a').forEach((link) => {
             link.addEventListener('click', () => {
                 const menu = link.closest('.mobile-menu');
@@ -178,6 +222,8 @@
     function initializePageControls() {
         setupMobileMenu();
         document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+            if (button.dataset.themeHandlerBound === 'true') return;
+            button.dataset.themeHandlerBound = 'true';
             button.addEventListener('click', () => {
                 const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
                 setTheme(nextTheme, true);
